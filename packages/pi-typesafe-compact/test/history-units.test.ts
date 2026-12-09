@@ -187,7 +187,7 @@ test("bash units match Pi context conversion and exclude private shell messages"
     },
     {
       message: bashExecution({ truncated: true }),
-      expected: "Ran `npm test`\n```\npassed\n```",
+      expected: "Ran `npm test`\n```\npassed\n```\n\n[Output truncated]",
     },
   ];
   for (const { message, expected } of cases) {

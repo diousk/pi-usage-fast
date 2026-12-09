@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "vitest";
+import { expect, test } from "vitest";
 import {
   CODEX_FAST_MODEL_IDS,
   codexFastAvailability,
@@ -93,7 +93,7 @@ test("priority cost correction repairs Pi's default-tier echo fallback without d
   const corrected = correctCodexFastMessageCost(message, model() as never, true) as {
     usage: typeof usage;
   };
-  assert.equal(corrected.usage.cost.total, usage.cost.total * 2);
+  expect(corrected.usage.cost.total).toBeCloseTo(usage.cost.total * 2, 15);
   assert.equal(message.usage.cost.total, usage.cost.total);
   assert.equal(
     correctCodexFastMessageCost(corrected, model() as never, true),
@@ -113,7 +113,7 @@ test("priority cost correction repairs Pi's default-tier echo fallback without d
     gpt55 as never,
     true,
   ) as { usage: typeof gpt55Usage };
-  assert.equal(corrected55.usage.cost.total, gpt55Usage.cost.total * 2.5);
+  expect(corrected55.usage.cost.total).toBeCloseTo(gpt55Usage.cost.total * 2.5, 15);
 });
 
 test("cost correction and status labels stay scoped to effective Fast", () => {
@@ -175,7 +175,7 @@ for (const id of [
       current,
       true,
     ) as { usage: typeof usage };
-    assert.equal(corrected.usage.cost.total, usage.cost.total * 2);
+    expect(corrected.usage.cost.total).toBeCloseTo(usage.cost.total * 2, 15);
     for (const overrides of [
       { provider: "openai" },
       { api: "openai-responses" },

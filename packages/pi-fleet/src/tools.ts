@@ -14,6 +14,11 @@ const SEND_MODES = ["notify", "request"] as const;
 const MAX_LISTED_PEERS = 64;
 const MAX_LIST_RESULT_BYTES = 40 * 1024;
 
+// Pi's StringEnum returns a pi-schema Schema, whose static type TypeBox cannot infer inside Type.Object.
+function stringEnum<const T extends readonly string[]>(values: T, options?: { description?: string }) {
+  return Type.Unsafe<T[number]>(StringEnum(values, options));
+}
+
 export interface FleetToolController {
   spawn(ctx: ExtensionContext, input: SpawnSessionInput, signal?: AbortSignal): Promise<SpawnSessionResult>;
   snapshot(signal?: AbortSignal): Promise<FleetSnapshot>;
@@ -32,12 +37,12 @@ export interface FleetToolController {
 const spawnSchema = Type.Object(
   {
     terminal: Type.Optional(
-      StringEnum(TERMINALS, {
+      stringEnum(TERMINALS, {
         description:
           "Explicit terminal split backend override; omission uses the configured Pi Fleet preference, which may resolve automatically",
       }),
     ),
-    direction: Type.Optional(StringEnum(DIRECTIONS, { description: "Terminal split direction" })),
+    direction: Type.Optional(stringEnum(DIRECTIONS, { description: "Terminal split direction" })),
     task: Type.Optional(
       Type.String({
         description: "Optional first task sent after child readiness",
@@ -57,12 +62,12 @@ const spawnSchema = Type.Object(
 
 const busSchema = Type.Object(
   {
-    action: StringEnum(BUS_ACTIONS, { description: "List sessions, send a message, or reply" }),
+    action: stringEnum(BUS_ACTIONS, { description: "List sessions, send a message, or reply" }),
     targetSessionId: Type.Optional(
       Type.String({ description: "Destination Pi session id", minLength: 1, maxLength: 128 }),
     ),
     message: Type.Optional(Type.String({ description: "Message or request body", maxLength: 16_384 })),
-    mode: Type.Optional(StringEnum(SEND_MODES, { description: "Notify without a turn or request one turn" })),
+    mode: Type.Optional(stringEnum(SEND_MODES, { description: "Notify without a turn or request one turn" })),
     replyTo: Type.Optional(
       Type.String({ description: "Original message id for a reply", minLength: 1, maxLength: 128 }),
     ),

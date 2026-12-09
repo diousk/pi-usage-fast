@@ -46,7 +46,7 @@ test.each([
       );
       try {
         input.focused = true;
-        lines = input.render(width);
+        lines = [...input.render(width)];
         input.handleInput("\r");
         return answer;
       } finally {

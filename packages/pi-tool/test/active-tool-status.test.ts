@@ -58,7 +58,8 @@ function createContext(mode: ExtensionContext["mode"] = "tui", hasUI = true) {
 function renderWidgetRecord(record: WidgetRecord | undefined, width = 80): WidgetRecord | undefined {
   if (!record) return undefined;
   const [key, content, options] = record;
-  const rendered = typeof content === "function" ? content(undefined as never, IDENTITY_THEME).render(width) : content;
+  const rendered =
+    typeof content === "function" ? [...content(undefined as never, IDENTITY_THEME).render(width)] : content;
   return [key, rendered, options];
 }
 
