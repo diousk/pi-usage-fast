@@ -4,7 +4,6 @@ import {
   Key,
   matchesKey,
   type TuiMouseEventResult,
-  visibleWidth,
   wrapTextWithAnsi,
 } from "@earendil-works/pi-tui";
 import { sanitizeTerminalText } from "../terminal-text.js";
@@ -142,24 +141,8 @@ export function createInputComponent<ScreenId extends string, ActionId extends s
 function initializeInputValue(input: Input, value: string) {
   const initializer = new Input();
   handleSearchInput(initializer, `\u001b[200~${sanitizeInputInitialValue(value)}\u001b[201~`);
-  const initialized = initializer.getValue();
-  input.setValue(initialized);
-
-  // Input.setValue() preserves its cursor, so use its public mouse contract to place a fresh cursor at the end.
-  const x = visibleWidth(initialized) + 2;
-  input.handleMouse({
-    type: "press",
-    button: "left",
-    x,
-    y: 0,
-    screenX: x,
-    screenY: 0,
-    width: x + 1,
-    height: 1,
-    shift: false,
-    alt: false,
-    ctrl: false,
-  });
+  // Input.setValue() places the cursor at the end and records the prefill as one undo step, like Editor.setText().
+  input.setValue(initializer.getValue());
 }
 
 function sanitizeInputInitialValue(value: string) {

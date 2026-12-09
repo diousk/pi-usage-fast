@@ -637,7 +637,7 @@ function renderMarkdownDocument(
     { color: (text) => theme.fg("text", text) },
     { renderLatex: format.renderLatex ?? true },
   );
-  return component.render(Math.max(1, width));
+  return [...component.render(Math.max(1, width))];
 }
 
 function markdownTheme(theme: DocumentTheme): MarkdownTheme {

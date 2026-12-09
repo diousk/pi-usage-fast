@@ -1,4 +1,4 @@
-import { type ExtensionAPI, getMarkdownTheme, keyText } from "@earendil-works/pi-coding-agent";
+import { type ExtensionAPI, getMarkdownTheme } from "@earendil-works/pi-coding-agent";
 import { Box, type Component, Markdown, Spacer, Text } from "@earendil-works/pi-tui";
 import { sanitizeTerminalText } from "./message-broker.js";
 
@@ -33,7 +33,7 @@ export function registerCompletionRenderer(pi: ExtensionAPI): void {
       children.push(
         new Text(
           theme.fg("customMessageText", "Subagent job completion (") +
-            theme.fg("dim", keyText("app.tools.expand")) +
+            theme.fg("dim", options.keyText("app.tools.expand")) +
             theme.fg("customMessageText", " to expand)"),
           0,
           0,

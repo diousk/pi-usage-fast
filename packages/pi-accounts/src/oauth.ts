@@ -159,7 +159,7 @@ export async function loginWithOAuthUI(
 type NativeOAuthLoginResult = { ok: true; credential: OAuthCredential } | { ok: false; error: unknown };
 
 type NativeOAuthComponent = {
-  render(width: number): string[];
+  render(width: number): readonly string[];
   handleInput?(data: string): void;
   invalidate(): void;
   dispose?(): void;
@@ -211,7 +211,7 @@ class NativeOAuthLoginFlow {
     );
   }
 
-  render(width: number): string[] {
+  render(width: number): readonly string[] {
     return this.current.render(width);
   }
 

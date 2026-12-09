@@ -3,6 +3,8 @@ import { visibleWidth } from "@earendil-works/pi-tui";
 import { test } from "vitest";
 import { FLEET_MESSAGE_TYPE, renderFleetMessage } from "../src/renderer.js";
 
+const KEY_HINTS = { keyText: () => "", keyHint: (_keybinding: string, description: string) => description };
+
 const theme = {
   fg: (_color: string, text: string) => text,
   bold: (text: string) => text,
@@ -31,7 +33,7 @@ test("message renderer strips terminal controls and remains bounded at narrow CJ
       },
       timestamp: Date.now(),
     },
-    { expanded: true, outputPad: 0 },
+    { expanded: true, outputPad: 0, ...KEY_HINTS },
     theme,
   );
   assert.ok(component);

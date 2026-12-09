@@ -83,11 +83,10 @@ Current Pi help lists 42 provider or cloud variables and 6 Pi configuration vari
 Pi's environment-variable documentation lists another 11 process configuration variables omitted from help.
 Of these 59 variables, a factory-time dotenv load can affect 55 before their relevant post-extension use, subject to provider and Pi setting precedence.
 
-The 13 late-read Pi variables are:
+The 12 late-read Pi variables are:
 
 ```text
 PI_SKIP_VERSION_CHECK
-PI_TELEMETRY
 PI_CACHE_RETENTION
 PI_SHARE_VIEWER_URL
 PI_HARDWARE_CURSOR

@@ -28,6 +28,11 @@ const RECALL_SOURCES = ["history", "notes"] as const;
 const RECALL_ACTIONS = ["list", "read", "search"] as const;
 const NOTE_ACTIONS = ["write", "append"] as const;
 
+// Pi's StringEnum returns a pi-schema Schema, whose static type TypeBox cannot infer inside Type.Object.
+function stringEnum<const T extends readonly string[]>(values: T, options?: { description?: string }) {
+  return Type.Unsafe<T[number]>(StringEnum(values, options));
+}
+
 export interface ContextToolRuntime {
   isEnabled(ctx: ExtensionContext): boolean;
   firstWindowId(ctx: ExtensionContext): string | undefined;
@@ -134,10 +139,10 @@ export function registerContextManagementTools(pi: ExtensionAPI, runtime: Contex
     description: CONTEXT_MANAGEMENT_TOOL_DESCRIPTIONS.context_management_recall_context,
     parameters: Type.Object(
       {
-        source: StringEnum(RECALL_SOURCES, {
+        source: stringEnum(RECALL_SOURCES, {
           description: "Read conversation history or context notes",
         }),
-        action: StringEnum(RECALL_ACTIONS, {
+        action: stringEnum(RECALL_ACTIONS, {
           description: "List items, read one ID, or search text",
         }),
         id: Type.Optional(Type.String({ description: "Stable history item ID or note name", maxLength: 256 })),
@@ -166,7 +171,7 @@ export function registerContextManagementTools(pi: ExtensionAPI, runtime: Contex
     description: CONTEXT_MANAGEMENT_TOOL_DESCRIPTIONS.context_management_update_notes,
     parameters: Type.Object(
       {
-        action: StringEnum(NOTE_ACTIONS, {
+        action: stringEnum(NOTE_ACTIONS, {
           description: "Replace a note or append content exactly as supplied",
         }),
         note: Type.String({ description: "Note name", minLength: 1, maxLength: 128 }),

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "vitest";
+import { expect, test } from "vitest";
 import { createMockContext, createMockPi } from "../../../test/support.js";
 import { correctCodexFastMessageCost } from "../src/codex-fast.js";
 import { registerCodexFastMode } from "../src/codex-fast-runtime.js";
@@ -211,7 +211,7 @@ test("/fast toggles GPT-6.1 routing, status and cost correction", async () => {
     { message: { role: "assistant", provider: model.provider, model: model.id, usage } },
     current.ctx,
   )) as { message?: { usage: typeof usage } };
-  assert.equal(corrected.message?.usage.cost.total, usage.cost.total * 2);
+  expect(corrected.message?.usage.cost.total).toBeCloseTo(usage.cost.total * 2, 15);
   await command.handler("", current.ctx);
   assert.equal(fast.decorateStatus(model as never, "codex 80%"), "codex 80%");
   assert.deepEqual(await hook({ payload }, current.ctx), { ...payload, service_tier: "default" });
@@ -254,7 +254,7 @@ test("cost correction follows the captured request tier across a later toggle", 
     },
     current.ctx,
   )) as { message?: { usage: typeof usage } };
-  assert.equal(correction.message?.usage.cost.total, usage.cost.total * 2);
+  expect(correction.message?.usage.cost.total).toBeCloseTo(usage.cost.total * 2, 15);
   assert.equal(
     await messageEnd(
       {

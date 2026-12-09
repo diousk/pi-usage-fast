@@ -398,7 +398,7 @@ class ScrollableSideInput implements Component, Focusable {
     return this.scrollView;
   }
 
-  render(width: number): string[] {
+  render(width: number): readonly string[] {
     return this.scrollView.render(width);
   }
 
