@@ -1,5 +1,11 @@
 # @diousk/pi-usage-fast
 
+## 0.3.1
+
+### Patch Changes
+
+- 1b9da65: Verify usage queries, Fast routing and priority cost correction against Pi 1.8.
+
 ## 0.3.0
 
 ### Minor Changes
